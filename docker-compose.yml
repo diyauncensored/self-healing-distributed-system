@@ -48,6 +48,10 @@ services:
     container_name: recovery-manager
     ports:
       - "8084:8084"
+    environment:
+      - OLLAMA_URL=http://host.docker.internal:11434/api/generate
+      - OLLAMA_MODEL=llama3
+      - OLLAMA_READ_TIMEOUT_MS=60000
     volumes:
       # TEACHER NOTE:
       # This is the MAGIC trick.
